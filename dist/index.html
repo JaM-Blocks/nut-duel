@@ -9,7 +9,7 @@
 .player.boy .hair{height:58px;border-radius:45px 45px 20px 20px}.player.boy .bang{height:21px;transform:rotate(5deg);border-radius:80% 60% 65% 10%}.player.boy .bow{display:none}.player.boy .dress{width:53px;left:31px;height:40px;clip-path:none;border-radius:7px 7px 4px 4px}.player.boy .dress:before{content:none}.player.boy .leg{height:39px;top:123px;width:20px;left:34px;background:#455068;border:none;border-bottom:5px solid #343443;border-radius:0 0 5px 5px}.player.boy .leg.right{left:60px}.player.boy .arm{top:89px}.player.boy.blue .ear{top:4px}
 .cell.opened.bad.red-hit{background:#ffdfdf;border-color:#e9a1ae}.cell.opened.bad.blue-hit{background:#dff5ff;border-color:#9bd7ef}.broken-heart{display:block;position:relative;width:1.1em;height:1.1em;font-size:clamp(23px,5.1vw,54px);line-height:1.1;font-family:Arial,sans-serif;font-weight:900;color:var(--hit)}.broken-heart:before,.broken-heart:after{content:'♥';position:absolute;inset:0;text-align:center}.broken-heart:before{clip-path:polygon(0 0,58% 0,42% 32%,59% 43%,40% 64%,51% 100%,0 100%);transform:translateX(-.055em) rotate(-6deg)}.broken-heart:after{clip-path:polygon(58% 0,100% 0,100% 100%,51% 100%,40% 64%,59% 43%,42% 32%);transform:translateX(.055em) rotate(6deg)}.red-hit{--hit:#d83d59}.blue-hit{--hit:#1698c9}.cell.opened.bad{opacity:1}.cell:disabled{color:#655b50}.cell.opened.good{color:#3c8758}
 </style></head>
-<body><main><header><h1>🥜 Ореховая дуэль <small>1.1</small></h1><button class="plain" id="restart">Заново</button></header>
+<body><main><header><h1>🥜 Ореховая дуэль <small>v1.2.0</small></h1><button class="plain" id="restart">Заново</button></header>
 <section class="intro" aria-live="polite"><div class="turn"><span class="dot"></span><span id="phaseLabel"></span></div><h2 id="heading"></h2><p id="subtitle"></p></section>
 <div class="arena">
 <section class="player red" id="red"><h3>Красный</h3><div class="hearts"></div><div class="avatar" aria-hidden="true"><div class="hair"></div><div class="face"></div><div class="bang"></div><div class="bow">🎀</div><div class="arm"></div><div class="arm right"></div><div class="leg"></div><div class="leg right"></div><div class="dress"></div><div class="umbrella">🌂</div></div></section>
@@ -18,6 +18,12 @@
 </div>
 <div class="actions"><button class="primary" id="next"></button></div><p class="foot">Игра для двоих • не подглядывайте!</p></main>
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalHeading"><div class="modal"><div class="big" id="modalIcon">🥜</div><h2 id="modalHeading"></h2><p id="modalText"></p><div id="characterOptions" class="character-options" hidden style="display:none"><fieldset class="red-choice"><legend>🔴 Красный</legend><button class="choice-btn" data-player="red" data-character="girl">Девочка</button><button class="choice-btn" data-player="red" data-character="boy">Мальчик</button></fieldset><fieldset class="blue-choice"><legend>🔵 Синий</legend><button class="choice-btn" data-player="blue" data-character="girl">Девочка</button><button class="choice-btn" data-player="blue" data-character="boy">Мальчик</button></fieldset></div><button class="primary" id="modalButton"></button></div></div>
+
+<link rel="stylesheet" href="jam.css">
+<link rel="stylesheet" href="game-ui.css">
+<script src="jam.js"></script>
+<script src="game-ui.js"></script>
+<script src="messages.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), name={red:'Красный',blue:'Синий'}, other=p=>p==='red'?'blue':'red';
